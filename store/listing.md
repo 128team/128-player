@@ -192,3 +192,21 @@ https://github.com/128team/128-player/blob/main/PRIVACY.md
 Take the store URL and put it into `yummy-grid`'s install link, which currently
 points at the raw userscript as a placeholder — `content.js`, look for
 `installLink.href`.
+
+---
+
+## Submission log
+
+| | |
+| --- | --- |
+| Item ID | `eddkpbggfpfcdojidnhpijicnkhnflaf` |
+| Store URL | `https://chromewebstore.google.com/detail/eddkpbggfpfcdojidnhpijicnkhnflaf` — redirects to the canonical slug once live |
+| First submitted | 3 August 2026, version 0.3.1 |
+
+Every update goes through review again, but the published version keeps serving
+users while it does, and survives a rejection untouched. The version number has
+to increase each time — the builder validates the format, not the ordering.
+
+Urgent fixes reach Tampermonkey users the moment tm_scripts is pushed, with no
+review in the way. That is the whole point of keeping content.js identical
+between the two.
