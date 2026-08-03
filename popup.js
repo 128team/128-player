@@ -21,11 +21,11 @@ const text = document.getElementById("status-text");
 const toggle = document.getElementById("player-toggle");
 const toggleDesc = document.getElementById("toggle-desc");
 
-const CLOSED_HINT = "Closed — switch on to open";
-const OPEN_HINT = "Open — switch off to close";
+const CLOSED_HINT = "Закрыт — включите, чтобы открыть";
+const OPEN_HINT = "Открыт — выключите, чтобы закрыть";
 // activatePlayer() waits for a playable video rather than forcing one, so "on"
 // does not always mean "on screen right now"
-const WAITING_HINT = "Waiting for a video — press play on the page";
+const WAITING_HINT = "Ждём видео — нажмите play на странице";
 
 function setToggle(enabled, checked, desc) {
   toggle.disabled = !enabled;
@@ -60,8 +60,8 @@ async function settle(tabId, desired, timeoutMs) {
 api.tabs.query({ active: true, currentWindow: true }, async function (tabs) {
   const tab = tabs && tabs[0];
   if (!tab) {
-    text.textContent = "No active tab";
-    setToggle(false, false, "Not available here");
+    text.textContent = "Нет активной вкладки";
+    setToggle(false, false, "Здесь недоступен");
     return;
   }
 
@@ -71,24 +71,24 @@ api.tabs.query({ active: true, currentWindow: true }, async function (tabs) {
     // either the page is off-limits for extensions, or it was already open when
     // the extension got installed or reloaded
     box.classList.remove("on");
-    text.textContent = "Not running on this tab";
-    setToggle(false, false, "Reload the page, then try again");
+    text.textContent = "На этой вкладке не работает";
+    setToggle(false, false, "Перезагрузите страницу и попробуйте снова");
     return;
   }
 
   box.classList.add("on");
-  text.textContent = "Running on this tab";
+  text.textContent = "Работает на этой вкладке";
   setToggle(true, status.open, status.open ? OPEN_HINT : CLOSED_HINT);
 
   toggle.addEventListener("change", async function () {
     const wantOpen = toggle.checked;
-    setToggle(false, wantOpen, wantOpen ? "Opening…" : "Closing…");
+    setToggle(false, wantOpen, wantOpen ? "Открываем…" : "Закрываем…");
 
     await ask(tab.id, { type: wantOpen ? "ym-open" : "ym-close" });
     const open = await settle(tab.id, wantOpen, 2500);
 
     if (open === null) {
-      setToggle(false, wantOpen, "Page stopped responding — reload it");
+      setToggle(false, wantOpen, "Страница перестала отвечать — перезагрузите её");
       return;
     }
     // the switch stays where the user left it; only the caption tells the truth

@@ -17,9 +17,15 @@ tool or a productivity aid.
 
 ### Language
 
-English at the moment, matching the manifest. Worth reconsidering: the sites
-this is used on are mostly Russian-speaking, and a Russian listing would be
-found more easily by the people who actually want it.
+**Russian.** The player's own on-page interface is Russian, the sites it is used
+on are Russian-speaking, and a Russian listing is what those users will actually
+find. The reviewer-facing fields on the Privacy tab stay English on purpose —
+they are read by Google, not by users.
+
+Browser-language switching is perfectly doable later, but not through `_locales`:
+`content.js` runs in world MAIN with no access to `chrome.i18n`, so the player's
+own strings would need a small dictionary keyed off `navigator.language`. That
+also keeps it working in Tampermonkey. Roughly 20 strings here, 20 in the grid.
 
 ### Short description
 
@@ -27,57 +33,56 @@ Comes from `manifest.description`, so it is set by the package and read-only in
 the dashboard. Changing it means editing `manifest.base.json`, rebuilding and
 uploading the zip again.
 
-> One consistent video player for every site — same controls, speed, quality and
-> resume position wherever you watch
+> Единый видеоплеер для любого сайта: одни и те же управление, скорость,
+> качество и продолжение с места остановки
 
 ### Detailed description
 
 ```
-Every site embeds its video from a different place, and every one of those
-players behaves differently — different controls, different shortcuts, its own
-idea of what quality you wanted, and no memory of where you stopped watching.
+Каждый сайт встраивает видео откуда попало, и каждый такой плеер ведёт себя
+по-своему: своё управление, свои горячие клавиши, своё представление о том,
+какое качество вам нужно, и полное безразличие к тому, где вы остановились.
 
-128 Player replaces whichever player the page is using with one that always
-works the same way.
+128 Player подменяет плеер страницы на один и тот же — который везде работает
+одинаково.
 
-WHAT IT DOES
+ЧТО УМЕЕТ
 
-• Replaces the player on any site, with any embedded video host
-• Quality and playback speed that stay where you put them
-• Resumes each video where you left off
-• Auto-skip, and rolling on to the next episode by itself on sites that have one
-• Full keyboard control
-• Picture-in-picture and fullscreen
+• Подменяет плеер на любом сайте, с любым встроенным видеохостингом
+• Качество и скорость, которые остаются там, где вы их поставили
+• Продолжает с того места, где вы остановились
+• Автопропуск и переход к следующей серии сам, где такое есть
+• Полное управление с клавиатуры
+• Картинка в картинке и полный экран
 
-KEYBOARD
+ГОРЯЧИЕ КЛАВИШИ
 
-Space or K   play / pause
-← →          seek 5 seconds
-↑ ↓          volume
-N            jump 90 seconds ahead
-Shift + N    next episode
-S            skip the current chunk
-A            auto-skip on / off
-F            fullscreen
-P            picture in picture
-M            mute
-Esc          close the player
+Space или K   пауза / воспроизведение
+← →           перемотка на 5 секунд
+↑ ↓           громкость
+N             вперёд на 90 секунд
+Shift + N     следующая серия
+S             пропустить фрагмент
+A             автопропуск вкл / выкл
+F             на весь экран
+P             картинка в картинке
+M             звук вкл / выкл
+Esc           закрыть плеер
 
-HOW IT BEHAVES
+КАК СЕБЯ ВЕДЁТ
 
-Inside a video frame it swaps the player out on its own. Anywhere else you drive
-it from the toolbar popup, which opens and closes the player without reloading
-the page.
+Внутри плеера-iframe подменяет его сам. На обычной странице открывается из
+кнопки на панели браузера — перезагружать страницу не нужно.
 
-PRIVACY
+ПРИВАТНОСТЬ
 
-No accounts, no analytics, no telemetry, no servers. The extension makes no
-network requests at all. Your settings and playback positions stay in your own
-browser and are never sent anywhere.
+Ни аккаунтов, ни аналитики, ни телеметрии, ни серверов. Расширение не делает
+вообще ни одного сетевого запроса. Ваши настройки и позиции воспроизведения
+остаются в вашем браузере и никуда не отправляются.
 
-OPEN SOURCE
+ОТКРЫТЫЙ КОД
 
-GPL-3.0-or-later. Read every line: https://github.com/128team/128-player
+GPL-3.0-or-later. Читайте каждую строку: https://github.com/128team/128-player
 ```
 
 ### Graphic assets
