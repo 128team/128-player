@@ -1,0 +1,21 @@
+{
+  "__build": {
+    "bridge": "bridge.js",
+    "minimum_chrome_version": "111",
+    "gecko": {
+      "id": "128-player@128team.github.io",
+      "strict_min_version": "128.0"
+    }
+  },
+
+  "name": "128 Player",
+  "short_name": "128 Player",
+  "description": "A custom video player that replaces the default ones on anime sites",
+  "homepage_url": "https://github.com/128team/128-player",
+
+
+  "action": {
+    "default_title": "128 Player",
+    "default_popup": "popup.html"
+  }
+}

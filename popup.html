@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>128 Player</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="head">
+      <img src="icons/icon48.png" alt="" />
+      <div>
+        <div class="name">128 Player</div>
+        <div class="ver" id="version"></div>
+      </div>
+    </div>
+
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <span id="status-text">Checking this tab…</span>
+    </div>
+
+    <div class="toggle" id="toggle-row">
+      <div class="toggle-label">
+        <span class="toggle-title">Player overlay</span>
+        <span class="toggle-desc" id="toggle-desc">Checking…</span>
+      </div>
+      <label class="sw">
+        <input type="checkbox" id="player-toggle" disabled />
+        <span class="sl"></span>
+      </label>
+    </div>
+
+    <p class="hint">
+      Inside a player iframe it swaps the thing out silently. On a normal page it
+      drops a «128 Player» button in the bottom-right — but only if it spotted a
+      player it recognises.
+    </p>
+
+    <div class="title">Keyboard</div>
+    <div class="keys">
+      <kbd>Space</kbd><span>Play / pause</span>
+      <kbd>K</kbd><span>Play / pause</span>
+      <kbd>← →</kbd><span>Seek ±5 seconds</span>
+      <kbd>↑ ↓</kbd><span>Volume ±5 %</span>
+      <kbd>N</kbd><span>Jump 90 seconds ahead</span>
+      <kbd>Shift + N</kbd><span>Next episode</span>
+      <kbd>S</kbd><span>Skip the current chunk</span>
+      <kbd>A</kbd><span>Auto-skip on / off</span>
+      <kbd>F</kbd><span>Fullscreen</span>
+      <kbd>P</kbd><span>Picture in picture</span>
+      <kbd>M</kbd><span>Mute / unmute</span>
+      <kbd>Esc</kbd><span>Close the player</span>
+    </div>
+
+    <div class="foot">
+      <a
+        href="https://github.com/128team/128-player"
+        target="_blank"
+        rel="noopener"
+        >GitHub</a
+      ><span class="sep">·</span
+      ><a
+        href="https://github.com/128team/128-player/issues"
+        target="_blank"
+        rel="noopener"
+        >Report a bug</a
+      >
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

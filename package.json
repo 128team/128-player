@@ -1,0 +1,14 @@
+{
+  "name": "128-player",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "128 Player — a custom video player that replaces the default ones on anime sites",
+  "license": "GPL-3.0-or-later",
+  "repository": "https://github.com/128team/128-player",
+  "scripts": {
+    "build": "node tools/build-extension.mjs",
+    "build:zip": "node tools/build-extension.mjs --zip",
+    "test": "node --test tools/build-extension.test.mjs"
+  }
+}

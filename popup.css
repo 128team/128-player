@@ -1,0 +1,235 @@
+/* Popup tokens. Palette lifted from the player itself, so the extension and the
+   overlay on the page read as one product instead of two strangers. */
+:root {
+  --c-bg: #0f0f19;
+  --c-bg-soft: #161622;
+  --c-border: rgba(100, 160, 255, 0.22);
+  --c-text: #e0e0e0;
+  --c-text-dim: #98a2b3;
+  --c-text-faint: #6b7280;
+  --c-accent: #4a9eff;
+  --c-ok: #4ecb71;
+  --c-ok-bg: rgba(78, 203, 113, 0.12);
+  --c-off: #7d8b99;
+  --c-off-bg: rgba(125, 139, 153, 0.12);
+  --c-key-bg: #1e2130;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  --fs-sm: 0.6875rem;
+  --fs-md: 0.75rem;
+  --fs-lg: 0.875rem;
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --radius: 0.5rem;
+}
+
+body {
+  width: 18.75rem;
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.head img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--c-border);
+}
+
+.name {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.ver {
+  font-size: var(--fs-sm);
+  color: var(--c-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  font-size: var(--fs-md);
+  background: var(--c-off-bg);
+  color: var(--c-off);
+}
+
+.status .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.status.on {
+  background: var(--c-ok-bg);
+  color: var(--c-ok);
+}
+
+/* Open / close the overlay without reloading the page. Lives here rather than
+   on the page itself because the popup is always reachable, while the in-page
+   button only exists if the top page recognised the player. */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.toggle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+.toggle-title {
+  font-weight: 600;
+}
+
+.toggle-desc {
+  font-size: var(--fs-sm);
+  color: var(--c-text-faint);
+}
+
+/* iOS-style switch, same shape as the one in the page menu */
+.sw {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.sw input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sw .sl {
+  position: absolute;
+  inset: 0;
+  background: var(--c-key-bg);
+  border-radius: 1.25rem;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.sw .sl::before {
+  content: "";
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  left: 0.1875rem;
+  top: 0.1875rem;
+  background: var(--c-text-faint);
+  border-radius: 50%;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.sw input:checked + .sl {
+  background: rgba(74, 158, 255, 0.3);
+}
+
+.sw input:checked + .sl::before {
+  transform: translateX(1rem);
+  background: var(--c-accent);
+}
+
+.sw input:disabled + .sl {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-3);
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  color: var(--c-text-dim);
+  font-size: var(--fs-md);
+}
+
+.title {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.075rem;
+  color: var(--c-text-faint);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-1) var(--sp-3);
+  align-items: baseline;
+  font-size: var(--fs-md);
+}
+
+.keys kbd {
+  justify-self: start;
+  padding: 0.0625rem var(--sp-2);
+  background: var(--c-key-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 0.25rem;
+  color: var(--c-accent);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.keys span {
+  color: var(--c-text-dim);
+}
+
+.foot {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-sm);
+}
+
+.foot a {
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+.foot .sep {
+  color: var(--c-text-faint);
+  margin: 0 var(--sp-2);
+}
