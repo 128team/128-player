@@ -134,23 +134,25 @@ every video host.
 
 ### Permission justification — host access to all sites
 
+_Оба поля на вкладке ограничены 1000 символами._
+
 ```
-The extension replaces the video player on the page the user is watching, so it
-has to run on the page the user chose to watch on. There is no set of sites to
-narrow this down to: the extension is not tied to any particular service, and
-the whole point is that it behaves the same everywhere.
+The extension replaces the video player on whatever page the user is watching,
+so it has to run there. It is not tied to any service — the whole point is that
+it behaves identically everywhere — so there is no narrower set of sites to
+declare.
 
-It also has to run in subframes. Video is very often not served by the site
-itself but embedded in an iframe from a third-party host — kodik, alloha,
-videocdn, cdnmovies, hdvb, collaps, ashdi, sibnet, rutube, VK Video, Dzen and
-many others. Sites rotate between these hosts and new ones appear, so their
-domains cannot be listed in the manifest in advance. The player can only be
-replaced from inside whichever frame currently holds the <video> element.
+It must also run in subframes. Video is usually served not by the site itself
+but from a third-party host inside an iframe: kodik, alloha, videocdn, hdvb,
+collaps, ashdi, sibnet, rutube, VK Video, Dzen and others. Sites rotate between
+them and new ones appear, so those domains cannot be listed in the manifest in
+advance. The player can only be replaced from inside the frame that holds the
+<video> element.
 
-The access is used for nothing else. The extension looks for a <video> element,
-wraps it in its own controls, and leaves the rest of the page untouched. It
-reads no page text, no form fields, no cookies and no credentials. It makes no
-network requests whatsoever, so nothing about any page ever leaves the browser.
+The access is used for nothing else. The extension finds a <video>, wraps it in
+its own controls and leaves the page alone. It reads no page text, form fields,
+cookies or credentials, and makes no network requests at all, so nothing about
+any page ever leaves the browser.
 ```
 
 ### Remote code
