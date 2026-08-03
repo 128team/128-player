@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "128 Player — a custom video player that replaces the default ones on anime sites",
+  "description": "128 Player — one consistent video player for every site",
   "license": "GPL-3.0-or-later",
   "repository": "https://github.com/128team/128-player",
   "scripts": {

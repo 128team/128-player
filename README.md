@@ -1,7 +1,9 @@
 # 128 Player
 
-A custom video player that replaces the default ones on anime sites — quality and
-speed control, opening auto-skip, next-episode navigation, keyboard shortcuts.
+Replaces the video player on whatever page you are watching with a single
+consistent one. Quality and speed that stay put, resume where you left off,
+auto-skip, next-episode navigation and full keyboard control — the same on every
+site, whichever player the site happens to embed.
 
 Browser extension for Chrome, Edge, Firefox and Safari. The same feature also
 exists as a Tampermonkey userscript in

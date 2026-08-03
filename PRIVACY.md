@@ -38,11 +38,12 @@ question, or by removing the extension.
 
 ## Why the extension asks for access to all sites
 
-The player it replaces is served inside an iframe from third-party video hosts,
-and those hosts change often enough that they cannot be listed in advance. To
-swap the player out, the extension has to be able to run inside whichever frame
-currently holds the video. It uses that access for nothing else: it looks for a
-`<video>` element and leaves the rest of the page alone.
+The extension replaces the player on whatever page you are watching, so it has
+to run there — it is not tied to any particular service. Video is also usually
+served inside an iframe by a third-party host, and those hosts change often
+enough that they cannot be listed in advance, so it has to be able to run inside
+whichever frame currently holds the video. It uses that access for nothing else:
+it looks for a `<video>` element and leaves the rest of the page alone.
 
 ## Source code
 

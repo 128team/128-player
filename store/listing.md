@@ -17,28 +17,35 @@ tool or a productivity aid.
 
 ### Language
 
-English (the manifest is English). A Russian listing can be added later as a
-localisation — most users of the sites this targets read Russian.
+English at the moment, matching the manifest. Worth reconsidering: the sites
+this is used on are mostly Russian-speaking, and a Russian listing would be
+found more easily by the people who actually want it.
 
 ### Short description
 
-Comes from `manifest.description`, so it is already set:
+Comes from `manifest.description`, so it is set by the package and read-only in
+the dashboard. Changing it means editing `manifest.base.json`, rebuilding and
+uploading the zip again.
 
-> A custom video player that replaces the default ones on anime sites
+> One consistent video player for every site — same controls, speed, quality and
+> resume position wherever you watch
 
 ### Detailed description
 
 ```
-128 Player replaces the built-in video player on anime sites with one that
-behaves the same everywhere, no matter which host the site happens to use
-today.
+Every site embeds its video from a different place, and every one of those
+players behaves differently — different controls, different shortcuts, its own
+idea of what quality you wanted, and no memory of where you stopped watching.
+
+128 Player replaces whichever player the page is using with one that always
+works the same way.
 
 WHAT IT DOES
 
-• Swaps the site's player for a clean, consistent one
-• Quality and playback speed control that stays put between episodes
-• Resumes each episode where you left off
-• Auto-skip openings, and roll on to the next episode by itself
+• Replaces the player on any site, with any embedded video host
+• Quality and playback speed that stay where you put them
+• Resumes each video where you left off
+• Auto-skip, and rolling on to the next episode by itself on sites that have one
 • Full keyboard control
 • Picture-in-picture and fullscreen
 
@@ -58,9 +65,9 @@ Esc          close the player
 
 HOW IT BEHAVES
 
-Inside a player frame it swaps the video out silently. Anywhere else you drive
-it from the toolbar popup, which can open and close the overlay without
-reloading the page.
+Inside a video frame it swaps the player out on its own. Anywhere else you drive
+it from the toolbar popup, which opens and closes the player without reloading
+the page.
 
 PRIVACY
 
@@ -75,22 +82,37 @@ GPL-3.0-or-later. Read every line: https://github.com/128team/128-player
 
 ### Graphic assets
 
-| Asset | Size | Required |
-| --- | --- | --- |
-| Store icon | 128×128 | yes, taken from the package |
-| Screenshot | 1280×800 | yes, at least one, up to five |
-| Small promo tile | 440×280 | optional |
-| Marquee promo tile | 1400×560 | optional |
+Ready-made files live in
+[128team/assets](https://github.com/128team/assets/tree/main/store/128-player).
 
-Screenshots worth having, in this order:
+| Asset | Size | Required | File |
+| --- | --- | --- | --- |
+| Store icon | 128×128 | yes | `store-icon-128.png` |
+| Screenshot | 1280×800 | yes, 1–5 | `screenshot-1-popup-1280x800.png` |
+| Small promo tile | 440×280 | no | `promo-small-440x280.png` |
+| Marquee promo tile | 1400×560 | no | `promo-marquee-1400x560.png` |
 
-1. The player overlay open on a real episode, controls visible
+The store icon is 96×96 of artwork inside a 128×128 canvas with 16px of
+transparent padding a side — the package icons, which bleed to the edges, do not
+satisfy this.
+
+Screenshots still worth adding, shot from real use:
+
+1. The player open on a video, controls visible
 2. The quality/speed menu open
-3. The toolbar popup with the overlay switch and the keyboard list
+3. The same player on a completely different site, to make the point
 
-Shoot them at exactly 1280×800: DevTools → device toolbar (Ctrl+Shift+M) →
-Responsive → type 1280 × 800 → screenshot from the ⋮ menu. Anything else gets
-letterboxed by the store.
+Shoot at exactly 1280×800: DevTools → device toolbar (Ctrl+Shift+M) →
+Responsive → 1280 × 800 → screenshot from the ⋮ menu.
+
+### Additional fields
+
+| Field | Value |
+| --- | --- |
+| Official URL | None |
+| Homepage URL | `https://github.com/128team/128-player` |
+| Support URL | `https://github.com/128team/128-player/issues` |
+| Mature content | off |
 
 ---
 
@@ -99,27 +121,31 @@ letterboxed by the store.
 ### Single purpose
 
 ```
-128 Player has one purpose: to replace the built-in video player on video pages
-with a single consistent player, so that playback controls, quality, speed,
-resume position and keyboard shortcuts work the same way regardless of which
-video host the site embeds.
+128 Player has one purpose: to replace the video player embedded in a web page
+with a single consistent player, so that controls, quality, playback speed,
+resume position and keyboard shortcuts work the same way on every site and with
+every video host.
 ```
 
 ### Permission justification — host access to all sites
 
 ```
-The video this extension replaces is not served by the site the user is
-visiting. It is embedded in an iframe from a third-party video host, and sites
-rotate between many such hosts — kodik, aniqit, anivod, alloha, allplay,
-videocdn, cdnmovies, hdvb, collaps, ashdi, sibnet, rutube, csst.online and
-others. These domains change often and cannot be enumerated in the manifest in
-advance, and the extension has to run inside whichever frame currently holds
-the <video> element in order to replace the player at all.
+The extension replaces the video player on the page the user is watching, so it
+has to run on the page the user chose to watch on. There is no set of sites to
+narrow this down to: the extension is not tied to any particular service, and
+the whole point is that it behaves the same everywhere.
+
+It also has to run in subframes. Video is very often not served by the site
+itself but embedded in an iframe from a third-party host — kodik, alloha,
+videocdn, cdnmovies, hdvb, collaps, ashdi, sibnet, rutube, VK Video, Dzen and
+many others. Sites rotate between these hosts and new ones appear, so their
+domains cannot be listed in the manifest in advance. The player can only be
+replaced from inside whichever frame currently holds the <video> element.
 
 The access is used for nothing else. The extension looks for a <video> element,
 wraps it in its own controls, and leaves the rest of the page untouched. It
 reads no page text, no form fields, no cookies and no credentials. It makes no
-network requests whatsoever, so nothing about the page ever leaves the browser.
+network requests whatsoever, so nothing about any page ever leaves the browser.
 ```
 
 ### Remote code
@@ -139,8 +165,8 @@ categories the form lists. Then confirm all three certifications:
 
 The settings the extension saves (auto-skip flag, preferred quality and speed,
 playback position) are written to the visited site's own `localStorage`, never
-transmitted, and never reach us or anybody else. They are described in the
-privacy policy.
+transmitted, and never reach us or anybody else. They are listed in the privacy
+policy.
 
 ### Privacy policy URL
 
