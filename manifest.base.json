@@ -1,6 +1,20 @@
 {
   "__build": {
     "bridge": "bridge.js",
+    "adblock": {
+      "initiators": [
+        "alloha.tv",
+        "aniqit.com",
+        "cdnvideohub.com",
+        "kodik.biz",
+        "kodik.cc",
+        "kodik.info",
+        "kodikplayer.com",
+        "yani.tv",
+        "yummy-ani.me",
+        "yummyani.me"
+      ]
+    },
     "minimum_chrome_version": "111",
     "gecko": {
       "id": "128-player@128team.github.io",

@@ -33,6 +33,13 @@ window.addEventListener("message", function (e) {
   if (e.source === window) return;
   if (e.data === "ym-player-opened") iframeOverlayOpen = true;
   else if (e.data === "ym-player-closed") iframeOverlayOpen = false;
+  // переход на следующую серию тоже убирает плеер, только «closed» он при этом не говорит
+  else if (e.data === "ym-next-episode") iframeOverlayOpen = false;
+  // рамка проснулась. рекламу в расширении режет браузер по нашим правилам, а выключатель лежит в
+  // окошке. фильтр и выключатель внутри плеера тогда лишние: два рубильника на одну лампочку
+  else if (e.data === "ym-player-ready" && e.source && e.source.top === window) {
+    e.source.postMessage({ type: "ym-player-config", adblock: "host" }, "*");
+  }
 });
 
 // A frame that reported "opened" and then got replaced or navigated away (next

@@ -107,6 +107,35 @@ export function parseUserscriptMeta(source) {
 
 const one = (meta, key) => (meta[key] ? meta[key][0] : undefined);
 
+//  ─────────────────────────────────────────────────────────── ad rules
+
+//  список рекламных хостов живет в content.js между метками, и он один на всех: скрипт режет по
+//  нему сам, а расширение отдает его браузеру правилами. вторую копию не заводи, разъедутся
+export function parseAdHosts(source) {
+  const block = source.match(
+    /\/\/ ==AdHosts==\s*\n\s*var AD_HOSTS = (\[[\s\S]*?\]);\s*\n\s*\/\/ ==\/AdHosts==/,
+  );
+  if (!block) throw new Error("no ==AdHosts== block in the script");
+  return JSON.parse(block[1]);
+}
+
+//  по правилу на хост. initiators это страницы самих плееров: без них мы резали бы рекламу на всех
+//  сайтах подряд, а обещали только плеер. типы запросов не пишем, тогда это все, кроме самой вкладки
+export function buildAdRules(hosts, initiators) {
+  return hosts.map((host, i) => ({
+    id: i + 1,
+    priority: 1,
+    action: { type: "block" },
+    condition: {
+      // ^ это конец хоста, без него вместе с xcec.ru закрылся бы и xcec.rubik.com
+      urlFilter: `||${host}${host.includes("/") ? "" : "^"}`,
+      initiatorDomains: initiators,
+    },
+  }));
+}
+
+const AD_RULES = "rules/ads.json";
+
 // @run-at document-end → run_at: "document_end". Same thing, different dialect.
 export function toRunAt(value) {
   const map = {
@@ -220,7 +249,13 @@ export function buildManifest(meta, base, target) {
     // declared in manifest.base.json. Note content_scripts.matches lets us
     // inject, but grants nothing to the API side — reading tab.url from the
     // popup needs a real permission on top of it
-    permissions: base.permissions,
+    permissions: cfg.adblock
+      ? [...(base.permissions || []), "declarativeNetRequest"]
+      : base.permissions,
+    // имя ads знает и popup.js: выключатель там включает и гасит именно этот набор
+    declarative_net_request: cfg.adblock
+      ? { rule_resources: [{ id: "ads", enabled: true, path: AD_RULES }] }
+      : undefined,
     icons,
     action: base.action ? { ...base.action, default_icon: icons } : undefined,
     content_scripts: contentScripts,
@@ -362,6 +397,14 @@ async function buildPackage(pkg, targets, wantZip, icons) {
     const manifest = buildManifest(meta, base, target);
     writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
     writeFileSync(join(out, "content.js"), sourceBuf);
+    if (cfg.adblock) {
+      const rules = buildAdRules(
+        parseAdHosts(sourceBuf.toString("utf8")),
+        cfg.adblock.initiators,
+      );
+      mkdirSync(dirname(join(out, AD_RULES)), { recursive: true });
+      writeFileSync(join(out, AD_RULES), JSON.stringify(rules, null, 2) + "\n");
+    }
 
     mkdirSync(join(out, "icons"), { recursive: true });
     for (const [size, buf] of Object.entries(icons)) {

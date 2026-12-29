@@ -102,6 +102,11 @@ body {
   border-radius: var(--radius);
 }
 
+/* display: flex выше перебивает атрибут hidden, без этой строки он молча не работает */
+.toggle[hidden] {
+  display: none;
+}
+
 .toggle-label {
   display: flex;
   flex-direction: column;

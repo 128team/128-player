@@ -57,6 +57,30 @@ async function settle(tabId, desired, timeoutMs) {
   }
 }
 
+// реклама: набор правил ads собран из списка в content.js (tools/build-extension.mjs). включен он
+// или нет, помнит сам браузер, своего хранилища нам для этого не надо
+const adsToggle = document.getElementById("ads-toggle");
+const adsDesc = document.getElementById("ads-desc");
+const ADS_ON = "В плеерах Kodik, CVH и Alloha";
+const ADS_OFF = "Выключено, реклама идёт как обычно";
+
+async function showAds() {
+  const on = (await api.declarativeNetRequest.getEnabledRulesets()).includes("ads");
+  adsToggle.checked = on;
+  adsDesc.textContent = on ? ADS_ON : ADS_OFF;
+}
+
+if (api.declarativeNetRequest) {
+  document.getElementById("ads-row").hidden = false;
+  showAds();
+  adsToggle.addEventListener("change", async function () {
+    await api.declarativeNetRequest.updateEnabledRulesets(
+      adsToggle.checked ? { enableRulesetIds: ["ads"] } : { disableRulesetIds: ["ads"] },
+    );
+    showAds();
+  });
+}
+
 api.tabs.query({ active: true, currentWindow: true }, async function (tabs) {
   const tab = tabs && tabs[0];
   if (!tab) {

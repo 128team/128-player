@@ -9,6 +9,6 @@
   "scripts": {
     "build": "node tools/build-extension.mjs",
     "build:zip": "node tools/build-extension.mjs --zip",
-    "test": "node --test tools/build-extension.test.mjs"
+    "test": "node --test tools/build-extension.test.mjs tools/content.test.mjs"
   }
 }

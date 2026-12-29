@@ -52,6 +52,7 @@ uploading the zip again.
 • Качество и скорость, которые остаются там, где вы их поставили
 • Продолжает с того места, где вы остановились
 • Автопропуск и переход к следующей серии сам, где такое есть
+• Вырезает рекламу в плеерах Kodik, CVH и Alloha, выключается в окошке расширения
 • Полное управление с клавиатуры
 • Картинка в картинке и полный экран
 
@@ -154,6 +155,23 @@ its own controls and leaves the page alone. It reads no page text, form fields,
 cookies or credentials, and makes no network requests at all, so nothing about
 any page ever leaves the browser.
 ```
+
+### Permission justification — declarativeNetRequest
+
+```
+Video ads inside the embedded player are part of what makes every player behave
+differently: they cover the controls, reset the position and restart the episode.
+The extension ships one static ruleset (rules/ads.json) that blocks requests to a
+fixed list of ad networks. Every rule is limited by initiatorDomains to the pages
+of known video players, so nothing is blocked on any other site. There are no
+dynamic or remote rules, and the extension never sees the requests themselves.
+The user can turn the ruleset off in the popup.
+```
+
+Adding a permission is a change the browser may show to people who already have
+the extension. Before the first upload with it, install the published version,
+update it from the zip and look at what Chrome says: if it disables the extension
+until the person agrees, that is a decision to make on purpose.
 
 ### Remote code
 
